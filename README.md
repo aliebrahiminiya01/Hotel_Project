@@ -34,11 +34,19 @@ The dataset includes the following key fields:
 
 **Cleaning steps:** missing values in `children`, `agent` and `company` are filled with 0, duplicate rows are removed,
 and bookings with no guests or an invalid price (negative, or a single €5,400 data entry error) are dropped.
-Revenue is computed as `adr × nights` for non-cancelled bookings.
+Estimated room revenue is computed as `adr × nights` for non-cancelled bookings.
+
+| Cleaning stage | Rows | Overall cancellation rate |
+|---|---:|---:|
+| Raw file | 119,390 | 37.04% |
+| After filling and dropping exact matches | 87,396 | 27.49% |
+| After excluding invalid and outlier records | 87,228 | 27.52% |
+
+The file contains no unique booking ID, so distinct bookings can share every recorded field. The findings below use the cleaned sample. City Hotel's cancellation rate exceeds Resort Hotel's both before cleaning (41.73% vs 27.76%) and after cleaning (30.10% vs 23.48%). The size of the difference is sensitive to cleaning.
 
 
 ## How to Run
-1. Download `hotel_bookings.csv` from the Kaggle link above and save it next to the notebook as `Hotel_Bookings.csv`.
+1. Keep the included `Hotel_Bookings.csv` next to the notebook. The Kaggle link above identifies its source.
 2. Install the dependencies:
    ```bash
    pip install -r requirements.txt
@@ -65,4 +73,4 @@ Revenue is computed as `adr × nights` for non-cancelled bookings.
 
 **7. Lead time is strongly related to cancellations: only ≈ 8% of bookings made within a week of arrival are cancelled, compared with ≈ 35–40% of bookings made more than 3 months in advance.**
 
-**8. Surprisingly, "Non Refund" deposits have a ≈ 95% cancellation rate. These are mostly group bookings made through agencies, so this is a known quirk of the dataset rather than evidence that deposits encourage cancellations.**
+**8. Surprisingly, "Non Refund" deposits have a ≈ 95% cancellation rate. Most of these bookings fall in the Groups market segment. The comparison is descriptive and does not estimate a causal effect of deposits.**
